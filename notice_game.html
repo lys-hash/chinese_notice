@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>通告格式 · 終極亂序挑戰</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --accent: #38bdf8;
+            --success: #22c55e;
+            --paper: #ffffff;
+        }
+
+        body {
+            font-family: "Microsoft JhengHei", sans-serif;
+            background-color: var(--bg);
+            color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* 音樂開關 */
+        .music-ctrl {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #334155;
+            border: 2px solid var(--accent);
+            color: white;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 1000;
+            width: 50px; height: 50px;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        /* 口訣區 */
+        .formula-box {
+            background: linear-gradient(135deg, #1e293b, #334155);
+            border: 2px solid var(--accent);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .formula-text { font-size: 1.4rem; color: #f0abfc; letter-spacing: 2px; line-height: 1.6; }
+        .formula-text span { color: #fff; font-weight: bold; text-shadow: 0 0 10px var(--accent); }
+
+        /* 遊戲區域佈局 */
+        #game-container { 
+            display: grid; 
+            grid-template-columns: 320px 1fr; 
+            gap: 30px; 
+            max-width: 1200px; 
+            width: 100%; 
+        }
+        
+        #toolbox { 
+            background: rgba(30, 41, 59, 0.8); 
+            padding: 20px; 
+            border-radius: 16px; 
+            border: 2px solid #334155; 
+            display: flex;
+            flex-direction: column;
+        }
+
+        .component { 
+            background: #1e293b; padding: 12px; margin-bottom: 12px; border-radius: 8px; 
+            cursor: grab; border: 1px solid var(--accent); transition: 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+        .component:hover { background: var(--accent); color: #000; transform: translateX(5px); }
+        
+        /* 模擬公文紙 */
+        #paper { 
+            background: var(--paper); color: #334155; padding: 50px; min-height: 750px; 
+            border-radius: 4px; box-shadow: 0 0 40px rgba(56, 189, 248, 0.3);
+        }
+
+        .drop-zone { 
+            border: 2px dashed #cbd5e1; margin-bottom: 15px; min-height: 45px; 
+            display: flex; align-items: center; justify-content: center; border-radius: 6px; 
+            color: #94a3b8; font-size: 0.9rem;
+        }
+        .filled { background: #f8fafc !important; border: 2px solid #0f172a !important; color: #0f172a !important; font-weight: bold; padding: 5px; }
+
+        /* 對齊樣式 */
+        .z-center { text-align: center; width: 80%; margin: 0 auto; }
+        .z-left { text-align: left; width: 40%; }
+        .z-right { width: 50%; margin-left: auto; text-align: right; }
+
+        .btn-check { 
+            background: var(--success); color: white; border: none; padding: 15px 50px; 
+            border-radius: 50px; font-size: 1.3rem; cursor: pointer; margin-top: 20px; 
+            font-weight: bold; box-shadow: 0 4px 15px rgba(34, 197, 94, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <button class="music-ctrl" onclick="toggleMusic()" id="musicBtn">🎵</button>
+
+    <div class="formula-box">
+        <div style="color:var(--accent); margin-bottom:5px;">💡 通告排版秘笈</div>
+        <div class="formula-text">
+            <span>首</span>行寫機構，<span>標</span>題居中間。<br>
+            <span>對</span>象須頂格，<span>正</span>文寫周全。<br>
+            <span>署</span>名右下角，<span>日</span>期在最邊。
+        </div>
+    </div>
+
+    <div id="game-container">
+        <div id="toolbox">
+            <h3 style="color:var(--accent); text-align:center;">🧩 亂序碎片</h3>
+            <div class="component" draggable="true" id="c6">二零二六年三月九日</div>
+            <div class="component" draggable="true" id="c4">本校將於下週舉辦「語文周」活動，設有書展及文學講座，旨在提升同學對閱讀的興趣，請踴躍參與。</div>
+            <div class="component" draggable="true" id="c2">關於「語文周」活動通告</div>
+            <div class="component" draggable="true" id="c5">語文組組長<br>張文思 謹啟</div>
+            <div class="component" draggable="true" id="c3">全體同學：</div>
+            <div class="component" draggable="true" id="c1">香江中學語文組</div>
+        </div>
+
+        <div id="paper">
+            <div class="z-center"><div class="drop-zone" data-expected="c1">【首】發文機構名稱</div></div>
+            <div class="z-center" style="margin-top:20px;"><div class="drop-zone" data-expected="c2" style="font-size:1.1rem">【標】通告標題</div></div>
+            <div class="z-left" style="margin-top:40px;"><div class="drop-zone" data-expected="c3">【對】受文者 (頂格冒號)</div></div>
+            <div style="margin:20px 0;"><div class="drop-zone" data-expected="c4" style="height:180px">【正】正文內容</div></div>
+            <div class="z-right" style="margin-top:40px;"><div class="drop-zone" data-expected="c5" style="height:60px">【署】職銜姓名</div></div>
+            <div class="z-right"><div class="drop-zone" data-expected="c6">【日】發文日期</div></div>
+        </div>
+    </div>
+
+    <button class="btn-check" onclick="checkFinal()">驗證成果</button>
+
+    <script>
+        // 音樂邏輯
+        let audioCtx; let isPlaying = false;
+        function startMusic() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (isPlaying) return;
+            const melody = [261, 329, 392, 523, 392, 329]; let i = 0;
+            setInterval(() => {
+                if (!isPlaying) return;
+                const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
+                osc.type = 'square'; osc.frequency.setValueAtTime(melody[i % melody.length], audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.start(); osc.stop(audioCtx.currentTime + 0.2); i++;
+            }, 250);
+            isPlaying = true;
+        }
+
+        function toggleMusic() {
+            if (!isPlaying) { startMusic(); document.getElementById('musicBtn').textContent = "🔊"; }
+            else { isPlaying = false; document.getElementById('musicBtn').textContent = "🔇"; }
+        }
+
+        // 遊戲邏輯
+        document.querySelectorAll('.component').forEach(comp => {
+            comp.addEventListener('dragstart', e => e.dataTransfer.setData('text', e.target.id));
+        });
+
+        const zones = document.querySelectorAll('.drop-zone');
+        zones.forEach(zone => {
+            zone.addEventListener('dragover', e => e.preventDefault());
+            zone.addEventListener('drop', e => {
+                const id = e.dataTransfer.getData('text');
+                const el = document.getElementById(id);
+                zone.innerHTML = el.innerHTML;
+                zone.setAttribute('data-actual', id);
+                zone.classList.add('filled');
+            });
+        });
+
+        function checkFinal() {
+            let correct = 0;
+            zones.forEach(z => {
+                if(z.getAttribute('data-actual') === z.getAttribute('data-expected')) {
+                    correct++; z.style.borderColor = "#22c55e";
+                } else {
+                    z.style.borderColor = "#ef4444";
+                }
+            });
+
+            if(correct === 6) alert("🏆 完美！亂序也難不倒你！記住：首、標、對、正、署、日！");
+            else alert("❌ 哎呀，有零件裝錯了，再對照口訣檢查一下吧！");
+        }
+    </script>
+</body>
+</html>
